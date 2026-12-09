@@ -1,0 +1,11 @@
+order_id,customer_id,order_status,order_purchase_timestamp,order_approved_at,order_delivered_customer_date
+ord_1001,c_001,entregue,2026-10-01 10:15:00,2026-10-01 10:30:00,2026-10-05 16:00:00
+ord_1002,c_002,DELIVERED,02/10/2026 11:00,02/10/2026 11:20,06/10/2026 14:00
+ord_1003,c_003,shipped,2026-10-03T12:00:00Z,2026-10-03T12:30:00Z,N/A
+ord_1004,c_999,canceled,2026-10-04,2026-10-04,
+ord_1005,c_005,enviado,2026-10-05 09:00:00,2026-10-05 09:45:00,NULL
+ord_1006,c_006,delivered,2099-01-01,2099-01-01,2099-01-05
+ord_1007,c_007,processing,1762262400,,
+ord_1008,c_008,invoiced,2026-10-08 15:30:00,2026-10-08 16:00:00,
+ord_1001,c_001,entregue,2026-10-01 10:15:00,2026-10-01 10:30:00,2026-10-05 16:00:00
+ord_1010,c_010,cancelado,2026-10-10 18:00:00,,

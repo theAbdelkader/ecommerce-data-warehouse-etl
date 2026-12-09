@@ -1,0 +1,7 @@
+review_id,order_id,review_score,review_comment_title,review_comment_message,review_creation_date
+rev_01,ord_1001,5,Excelente,"Produto chegou سليم وجميل جداً!",2026-10-06
+rev_02,ord_1002,1,Péssimo,"Demorou demais, caixa rasgada",07/10/2026
+rev_03,ord_1003,4,,Gostei do atendimento,2026-10-04T00:00:00Z
+rev_04,ord_1004,0,Cancelado,Nao recebi nada,2026-10-05
+rev_05,ord_1006,6,Ótimo,Muito bom mesmo,2099-01-06
+rev_06,ord_1007,-1,Erro,,1762262400

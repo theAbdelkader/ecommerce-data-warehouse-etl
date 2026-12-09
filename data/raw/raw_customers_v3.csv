@@ -1,0 +1,12 @@
+customer_id,customer_unique_id,zip_code_prefix,city,state,created_at
+c_001,u_101,1054,  sao paulo ,sp,2026-01-10T10:00:00Z
+c_002,u_102,01054,Sao Paulo,SP,2026-01-11
+c_003,u_103,21500,rio de janeiro,RJ,15/01/2026 14:30
+c_004,u_104,30100,Belo Horizonte,MG,2026-02-01
+c_001,u_101,01054,São Paulo,SP,2026-05-20T08:15:00Z
+c_005,u_105,,curitiba,pr,2026-02-15
+c_006,u_106,90000,Porto Alegre,RS,1762003200
+c_007,u_107,40000,Salvador,BA,N/A
+c_008,u_108,70000,Brasilia,DF,2026-03-01
+,u_109,11511,Cairo,EG,2026-03-05
+c_010,u_110,20000,RIO DE JANEIRO,rj,2026-03-10
