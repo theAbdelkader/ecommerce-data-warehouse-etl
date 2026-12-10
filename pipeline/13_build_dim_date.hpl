@@ -16,7 +16,7 @@
   </info>
   <transform>
     <type>TableInput</type>
-    <name>Table input</name>
+    <name>Read stg.orders</name>
     <sql>SELECT
     TO_CHAR(d, 'YYYYMMDD')::INT AS date_key,
     d::DATE AS full_date,
@@ -49,7 +49,7 @@ FROM generate_series('2025-01-01'::DATE, '2027-12-31'::DATE, '1 day'::INTERVAL) 
   </transform>
   <transform>
     <type>TableOutput</type>
-    <name>Table output</name>
+    <name>Load dw.dim_date</name>
     <connection>DepiMiniProject</connection>
     <schema>dw</schema>
     <table>dim_date</table>
@@ -129,8 +129,8 @@ FROM generate_series('2025-01-01'::DATE, '2027-12-31'::DATE, '1 day'::INTERVAL) 
   </transform>
   <order>
     <hop>
-      <from>Table input</from>
-      <to>Table output</to>
+      <from>Read stg.orders</from>
+      <to>Load dw.dim_date</to>
       <enabled>Y</enabled>
     </hop>
   </order>

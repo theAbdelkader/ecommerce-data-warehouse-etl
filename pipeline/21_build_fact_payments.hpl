@@ -16,7 +16,7 @@
   </info>
   <transform>
     <type>TableInput</type>
-    <name>Table input</name>
+    <name>Read Joined Payments</name>
     <sql>WITH cleaned_payments AS (
     SELECT 
         TRIM(p.order_id) AS order_id,
@@ -100,7 +100,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>400</xloc>
+      <xloc>448</xloc>
       <yloc>272</yloc>
     </GUI>
     <partitioning>
@@ -111,7 +111,7 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <transform>
     <type>IfNull</type>
-    <name>If null</name>
+    <name>Handle Null Values</name>
     <fields>
       <field>
         <name>customer_key</name>
@@ -129,7 +129,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>512</xloc>
+      <xloc>608</xloc>
       <yloc>272</yloc>
     </GUI>
     <partitioning>
@@ -140,7 +140,7 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <transform>
     <type>TableOutput</type>
-    <name>Table output</name>
+    <name>Load dw.fact_payments</name>
     <connection>DepiMiniProject</connection>
     <schema>dw</schema>
     <table>fact_payments</table>
@@ -197,7 +197,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>592</xloc>
+      <xloc>768</xloc>
       <yloc>272</yloc>
     </GUI>
     <partitioning>
@@ -208,18 +208,18 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <order>
     <hop>
-      <from>Table input</from>
+      <from>Read Joined Payments</from>
       <to>Lookup Customer Key</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Lookup Customer Key</from>
-      <to>If null</to>
+      <to>Handle Null Values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>If null</from>
-      <to>Table output</to>
+      <from>Handle Null Values</from>
+      <to>Load dw.fact_payments</to>
       <enabled>Y</enabled>
     </hop>
   </order>

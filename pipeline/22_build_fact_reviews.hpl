@@ -16,7 +16,7 @@
   </info>
   <transform>
     <type>TableInput</type>
-    <name>Table input</name>
+    <name>Read Joined Reviews</name>
     <sql>WITH cleaned_reviews AS (
     SELECT DISTINCT ON (TRIM(r.review_id))
         TRIM(r.review_id) AS review_id,
@@ -70,7 +70,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>288</xloc>
+      <xloc>208</xloc>
       <yloc>224</yloc>
     </GUI>
     <partitioning>
@@ -109,7 +109,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>416</xloc>
+      <xloc>400</xloc>
       <yloc>224</yloc>
     </GUI>
     <partitioning>
@@ -120,7 +120,7 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <transform>
     <type>TableOutput</type>
-    <name>Table output</name>
+    <name>Load dw.fact_reviews</name>
     <connection>DepiMiniProject</connection>
     <schema>dw</schema>
     <table>fact_reviews</table>
@@ -185,7 +185,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>624</xloc>
+      <xloc>752</xloc>
       <yloc>224</yloc>
     </GUI>
     <partitioning>
@@ -196,7 +196,7 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <transform>
     <type>IfNull</type>
-    <name>If null</name>
+    <name>Handle Null Values</name>
     <fields>
       <field>
         <name>customer_key</name>
@@ -214,7 +214,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>528</xloc>
+      <xloc>576</xloc>
       <yloc>224</yloc>
     </GUI>
     <partitioning>
@@ -225,18 +225,18 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <order>
     <hop>
-      <from>Table input</from>
+      <from>Read Joined Reviews</from>
       <to>Lookup Customer Key</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Lookup Customer Key</from>
-      <to>If null</to>
+      <to>Handle Null Values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>If null</from>
-      <to>Table output</to>
+      <from>Handle Null Values</from>
+      <to>Load dw.fact_reviews</to>
       <enabled>Y</enabled>
     </hop>
   </order>

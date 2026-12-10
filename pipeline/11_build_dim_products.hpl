@@ -16,7 +16,7 @@
   </info>
   <transform>
     <type>TableInput</type>
-    <name>Read staging_products</name>
+    <name>Read stg.products</name>
     <sql>SELECT product_id, category_name AS product_category_name 
 FROM staging.raw_products;</sql>
     <limit>0</limit>
@@ -39,7 +39,7 @@ FROM staging.raw_products;</sql>
   </transform>
   <transform>
     <type>StringOperations</type>
-    <name>String operations</name>
+    <name>Clean &amp; Trim Text</name>
     <fields>
       <field>
         <in_stream_name>product_category_name</in_stream_name>
@@ -69,7 +69,7 @@ FROM staging.raw_products;</sql>
   </transform>
   <transform>
     <type>IfNull</type>
-    <name>If null</name>
+    <name>Handle Null Values</name>
     <fields>
       <field>
         <name>product_category_name</name>
@@ -87,7 +87,7 @@ FROM staging.raw_products;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>688</xloc>
+      <xloc>704</xloc>
       <yloc>272</yloc>
     </GUI>
     <partitioning>
@@ -98,7 +98,7 @@ FROM staging.raw_products;</sql>
   </transform>
   <transform>
     <type>TableOutput</type>
-    <name>Table output</name>
+    <name>Load dw.dim_products</name>
     <connection>DepiMiniProject</connection>
     <schema>dw</schema>
     <table>dim_products</table>
@@ -135,7 +135,7 @@ FROM staging.raw_products;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>784</xloc>
+      <xloc>864</xloc>
       <yloc>272</yloc>
     </GUI>
     <partitioning>
@@ -146,18 +146,18 @@ FROM staging.raw_products;</sql>
   </transform>
   <order>
     <hop>
-      <from>Read staging_products</from>
-      <to>String operations</to>
+      <from>Read stg.products</from>
+      <to>Clean &amp; Trim Text</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>String operations</from>
-      <to>If null</to>
+      <from>Clean &amp; Trim Text</from>
+      <to>Handle Null Values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>If null</from>
-      <to>Table output</to>
+      <from>Handle Null Values</from>
+      <to>Load dw.dim_products</to>
       <enabled>Y</enabled>
     </hop>
   </order>

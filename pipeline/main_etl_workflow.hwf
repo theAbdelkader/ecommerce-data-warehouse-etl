@@ -238,7 +238,7 @@
       <name>10_build_dim_customers.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>448</xloc>
+      <xloc>480</xloc>
       <yloc>528</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -265,7 +265,7 @@
       <name>11_build_dim_products.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>448</xloc>
+      <xloc>480</xloc>
       <yloc>448</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -292,7 +292,7 @@
       <name>12_build_dim_sellers.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>448</xloc>
+      <xloc>480</xloc>
       <yloc>368</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -319,7 +319,7 @@
       <name>13_build_dim_date.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>448</xloc>
+      <xloc>480</xloc>
       <yloc>288</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -346,7 +346,7 @@
       <name>20_build_fact_order_items.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>448</xloc>
+      <xloc>480</xloc>
       <yloc>208</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -373,7 +373,7 @@
       <name>21_build_fact_payments.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>448</xloc>
+      <xloc>480</xloc>
       <yloc>128</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -400,7 +400,7 @@
       <name>22_build_fact_reviews.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>448</xloc>
+      <xloc>480</xloc>
       <yloc>48</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -420,11 +420,11 @@ VALUES (-1, NULL, 0, 0, 0, 'UNKNOWN', 0, 0, 'UNKNOWN', FALSE);</sql>
       <sqlfilename/>
       <sqlfilename_encoding/>
       <sendOneStatement>N</sendOneStatement>
-      <name>SQL</name>
+      <name>Prepare DW Schema</name>
       <description/>
       <type>SQL</type>
       <attributes/>
-      <xloc>304</xloc>
+      <xloc>320</xloc>
       <yloc>528</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -517,13 +517,13 @@ VALUES (-1, NULL, 0, 0, 0, 'UNKNOWN', 0, 0, 'UNKNOWN', FALSE);</sql>
     </hop>
     <hop>
       <from>07_ingest_reviews.hpl</from>
-      <to>SQL</to>
+      <to>Prepare DW Schema</to>
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>SQL</from>
+      <from>Prepare DW Schema</from>
       <to>10_build_dim_customers.hpl</to>
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>

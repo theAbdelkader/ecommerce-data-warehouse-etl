@@ -16,7 +16,7 @@
   </info>
   <transform>
     <type>TableInput</type>
-    <name>Table input</name>
+    <name>Read Joined Order Items</name>
     <sql>WITH cleaned_orders AS (
     SELECT 
         oi.order_id,
@@ -60,7 +60,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>256</xloc>
+      <xloc>144</xloc>
       <yloc>240</yloc>
     </GUI>
     <partitioning>
@@ -71,7 +71,7 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <transform>
     <type>TableOutput</type>
-    <name>Table output</name>
+    <name>Load dw.fact_order_items</name>
     <connection>DepiMiniProject</connection>
     <schema>dw</schema>
     <table>fact_order_items</table>
@@ -136,7 +136,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>848</xloc>
+      <xloc>992</xloc>
       <yloc>240</yloc>
     </GUI>
     <partitioning>
@@ -175,7 +175,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>368</xloc>
+      <xloc>320</xloc>
       <yloc>240</yloc>
     </GUI>
     <partitioning>
@@ -214,7 +214,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>512</xloc>
+      <xloc>480</xloc>
       <yloc>240</yloc>
     </GUI>
     <partitioning>
@@ -294,7 +294,7 @@ LEFT JOIN dw.dim_date dd
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>736</xloc>
+      <xloc>800</xloc>
       <yloc>240</yloc>
     </GUI>
     <partitioning>
@@ -305,7 +305,7 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <order>
     <hop>
-      <from>Table input</from>
+      <from>Read Joined Order Items</from>
       <to>Lookup Customer Key</to>
       <enabled>Y</enabled>
     </hop>
@@ -326,7 +326,7 @@ LEFT JOIN dw.dim_date dd
     </hop>
     <hop>
       <from>If null</from>
-      <to>Table output</to>
+      <to>Load dw.fact_order_items</to>
       <enabled>Y</enabled>
     </hop>
   </order>

@@ -16,7 +16,7 @@
   </info>
   <transform>
     <type>TableInput</type>
-    <name>Read staging_customers</name>
+    <name>Read stg.customers</name>
     <sql>SELECT customer_id, customer_unique_id, city, state 
 FROM staging.raw_customers;</sql>
     <limit>0</limit>
@@ -39,7 +39,7 @@ FROM staging.raw_customers;</sql>
   </transform>
   <transform>
     <type>StringOperations</type>
-    <name>String operations</name>
+    <name>Clean &amp; Trim Text</name>
     <fields>
       <field>
         <in_stream_name>city</in_stream_name>
@@ -82,7 +82,7 @@ FROM staging.raw_customers;</sql>
   </transform>
   <transform>
     <type>IfNull</type>
-    <name>If null</name>
+    <name>Handle Null Values</name>
     <fields>
       <field>
         <name>city</name>
@@ -117,7 +117,7 @@ FROM staging.raw_customers;</sql>
   </transform>
   <transform>
     <type>TableOutput</type>
-    <name>Table output</name>
+    <name>Load dw.dim_customers</name>
     <connection>DepiMiniProject</connection>
     <schema>dw</schema>
     <table>dim_customers</table>
@@ -162,7 +162,7 @@ FROM staging.raw_customers;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>2128</xloc>
+      <xloc>2192</xloc>
       <yloc>1104</yloc>
     </GUI>
     <partitioning>
@@ -173,18 +173,18 @@ FROM staging.raw_customers;</sql>
   </transform>
   <order>
     <hop>
-      <from>Read staging_customers</from>
-      <to>String operations</to>
+      <from>Read stg.customers</from>
+      <to>Clean &amp; Trim Text</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>String operations</from>
-      <to>If null</to>
+      <from>Clean &amp; Trim Text</from>
+      <to>Handle Null Values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>If null</from>
-      <to>Table output</to>
+      <from>Handle Null Values</from>
+      <to>Load dw.dim_customers</to>
       <enabled>Y</enabled>
     </hop>
   </order>

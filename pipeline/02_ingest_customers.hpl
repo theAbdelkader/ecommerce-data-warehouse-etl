@@ -16,7 +16,7 @@
   </info>
   <transform>
     <type>CSVInput</type>
-    <name>CSV file input</name>
+    <name>Read customers.csv</name>
     <filename>${PROJECT_HOME}/data/raw/raw_customers_v3.csv</filename>
     <include_filename>N</include_filename>
     <rownum_field/>
@@ -113,7 +113,7 @@
   </transform>
   <transform>
     <type>TableOutput</type>
-    <name>Table output</name>
+    <name>Load stg.customers</name>
     <connection>DepiMiniProject</connection>
     <schema>staging</schema>
     <table>raw_customers</table>
@@ -166,7 +166,7 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>560</xloc>
+      <xloc>576</xloc>
       <yloc>352</yloc>
     </GUI>
     <partitioning>
@@ -177,8 +177,8 @@
   </transform>
   <order>
     <hop>
-      <from>CSV file input</from>
-      <to>Table output</to>
+      <from>Read customers.csv</from>
+      <to>Load stg.customers</to>
       <enabled>Y</enabled>
     </hop>
   </order>

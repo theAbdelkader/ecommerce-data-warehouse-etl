@@ -16,7 +16,7 @@
   </info>
   <transform>
     <type>CSVInput</type>
-    <name>CSV file input</name>
+    <name>Read reviews.csv</name>
     <filename>${PROJECT_HOME}/data/raw/raw_order_reviews_v3.csv</filename>
     <include_filename>N</include_filename>
     <rownum_field/>
@@ -113,7 +113,7 @@
   </transform>
   <transform>
     <type>TableOutput</type>
-    <name>Table output</name>
+    <name>Load stg.reviews</name>
     <connection>DepiMiniProject</connection>
     <schema>staging</schema>
     <table>raw_order_reviews</table>
@@ -177,8 +177,8 @@
   </transform>
   <order>
     <hop>
-      <from>CSV file input</from>
-      <to>Table output</to>
+      <from>Read reviews.csv</from>
+      <to>Load stg.reviews</to>
       <enabled>Y</enabled>
     </hop>
   </order>
