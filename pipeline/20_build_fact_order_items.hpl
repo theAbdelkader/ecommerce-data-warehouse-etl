@@ -264,7 +264,7 @@ LEFT JOIN dw.dim_date dd
   </transform>
   <transform>
     <type>IfNull</type>
-    <name>If null</name>
+    <name>Handle Null Values</name>
     <fields>
       <field>
         <name>customer_key</name>
@@ -321,11 +321,11 @@ LEFT JOIN dw.dim_date dd
     </hop>
     <hop>
       <from>Lookup Seller Key</from>
-      <to>If null</to>
+      <to>Handle Null Values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>If null</from>
+      <from>Handle Null Values</from>
       <to>Load dw.fact_order_items</to>
       <enabled>Y</enabled>
     </hop>
