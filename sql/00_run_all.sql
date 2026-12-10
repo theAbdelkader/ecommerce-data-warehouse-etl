@@ -20,3 +20,5 @@
 \i analytics/views/vw_sales_performance.sql
 \i analytics/views/vw_payment_analysis.sql
 \i analytics/views/vw_customer_reviews.sql
+
+-- Verified
