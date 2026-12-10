@@ -266,7 +266,7 @@
       <type>PIPELINE</type>
       <attributes/>
       <xloc>448</xloc>
-      <yloc>608</yloc>
+      <yloc>448</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
     </action>
@@ -293,7 +293,7 @@
       <type>PIPELINE</type>
       <attributes/>
       <xloc>448</xloc>
-      <yloc>688</yloc>
+      <yloc>368</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
     </action>
@@ -320,7 +320,7 @@
       <type>PIPELINE</type>
       <attributes/>
       <xloc>448</xloc>
-      <yloc>768</yloc>
+      <yloc>288</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
     </action>
@@ -346,8 +346,8 @@
       <name>20_build_fact_order_items.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>656</xloc>
-      <yloc>768</yloc>
+      <xloc>448</xloc>
+      <yloc>208</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
     </action>
@@ -373,8 +373,8 @@
       <name>21_build_fact_payments.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>656</xloc>
-      <yloc>848</yloc>
+      <xloc>448</xloc>
+      <yloc>128</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
     </action>
@@ -400,8 +400,8 @@
       <name>22_build_fact_reviews.hpl</name>
       <type>PIPELINE</type>
       <attributes/>
-      <xloc>656</xloc>
-      <yloc>928</yloc>
+      <xloc>448</xloc>
+      <yloc>48</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
     </action>
